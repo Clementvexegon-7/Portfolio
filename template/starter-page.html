@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Starter Page | Clement Vexegon</title>
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Vendor CSS -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="starter-page-page">
+
+<header id="header" class="header dark-background d-flex flex-column">
+  <div class="profile-img">
+    <img src="{% static 'assets/img/my-profile-img.jpg' %}" class="img-fluid rounded-circle" alt="">
+  </div>
+
+  <a href="{% url 'index' %}" class="logo d-flex align-items-center justify-content-center">
+    <h1 class="sitename">Clement Vexegon</h1>
+  </a>
+</header>
+
+<main class="main">
+
+  <div class="page-title dark-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+      <h1>Starter Page</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li class="current">Starter</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section class="starter-section section">
+    <div class="container">
+      <h2>Starter Section</h2>
+      <p>Use this page as a base for custom Django pages.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer" class="footer light-background">
+  <div class="container text-center">
+    <p>© <strong>Clement Vexegon</strong>. All Rights Reserved</p>
+  </div>
+</footer>
+
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>

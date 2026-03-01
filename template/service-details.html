@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Service Details | Clement Vexegon</title>
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Poppins&family=Raleway&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="service-details-page">
+
+<header id="header" class="header dark-background d-flex flex-column">
+  <i class="header-toggle d-xl-none bi bi-list"></i>
+
+  <div class="profile-img">
+    <img src="{% static 'assets/img/my-profile-img.jpg' %}" class="img-fluid rounded-circle" alt="">
+  </div>
+
+  <a href="{% url 'index' %}" class="logo d-flex align-items-center justify-content-center">
+    <h1 class="sitename">Clement Vexegon</h1>
+  </a>
+
+  <nav id="navmenu" class="navmenu">
+    <ul>
+      <li><a href="{% url 'index' %}#hero">Home</a></li>
+      <li><a href="{% url 'index' %}#about">About</a></li>
+      <li><a href="{% url 'index' %}#portfolio">Portfolio</a></li>
+      <li><a href="{% url 'index' %}#services" class="active">Services</a></li>
+      <li><a href="{% url 'index' %}#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="main">
+
+  <div class="page-title dark-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+      <h1>Service Details</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li class="current">Service Details</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section id="service-details" class="service-details section">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4">
+          <div class="services-list">
+            <a href="#" class="active">Web Development</a>
+            <a href="#">Software Development</a>
+            <a href="#">UI / UX Design</a>
+            <a href="#">Backend Systems</a>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <img src="{% static 'assets/img/services.jpg' %}" class="img-fluid services-img" alt="">
+          <h3>Professional Web & Software Solutions</h3>
+          <p>
+            I build fast, scalable, and modern applications using Django,
+            Bootstrap, and clean architecture principles.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer" class="footer light-background">
+  <div class="container text-center">
+    <p>© <strong>Clement Vexegon</strong>. All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- Vendor JS -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+<script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+<script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+<!-- Main JS -->
+<script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>

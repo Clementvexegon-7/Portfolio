@@ -1,0 +1,1047 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Clement Vexegon | Portfolio</title>
+  <meta content="Full Stack Developer, Observer, System Architect - Clement Vexegon from Kayole, Nairobi" name="description">
+  <meta content="Clement Vexegon, Full Stack Developer, Nairobi, eMobilis, Portfolio" name="keywords">
+
+  <!-- SVG Favicon — "V" Observer/Cyber theme -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230d0d1a'/><text x='50' y='72' font-family='Georgia,serif' font-size='62' font-weight='bold' fill='%2300d4ff' text-anchor='middle'>V</text></svg>">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="{% static 'assets/vendor/fonts/roboto.css' %}" rel="preconnect">
+  <link href="{% static 'assets/vendor/fonts/gstatic.css' %}" rel="preconnect" crossorigin>
+  <link href="{% static 'assets/vendor/fonts/raleway.css' %}" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+  <style>
+    .quote-block {
+      border-left: 4px solid #00d4ff;
+      padding: 12px 18px;
+      margin: 14px 0;
+      background: rgba(0,212,255,0.05);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #ccc;
+    }
+    .quote-block span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.82em;
+      color: #00d4ff;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+    }
+    .badge-pill {
+      display: inline-block;
+      background: rgba(0,212,255,0.10);
+      border: 1px solid rgba(0,212,255,0.30);
+      color: #00d4ff;
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.78em;
+      font-weight: 600;
+      margin: 4px 3px;
+      letter-spacing: 0.05em;
+    }
+    .project-card {
+      border: 1px solid rgba(0,212,255,0.18);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.3s, transform 0.3s;
+      background: rgba(255,255,255,0.02);
+      height: 100%;
+    }
+    .project-card:hover {
+      border-color: #00d4ff;
+      transform: translateY(-5px);
+    }
+    .project-card a.project-title {
+      color: #00d4ff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+    .project-card a.project-title:hover { text-decoration: underline; }
+    .project-card .tag {
+      font-size: 0.73em;
+      background: rgba(0,212,255,0.08);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-right: 4px;
+      color: #aad4ff;
+      border: 1px solid rgba(0,212,255,0.15);
+    }
+    .project-card .live-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: #00d4ff;
+      font-size: 0.88em;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .project-card .live-link:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header dark-background d-flex flex-column">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <div class="profile-img">
+      <img src="{% static 'assets/img/my-profile-img.jpg' %}" alt="Clement Vexegon" class="img-fluid rounded-circle">
+    </div>
+
+    <a href="{% url 'index' %}" class="logo d-flex align-items-center justify-content-center">
+      <h1 class="sitename">Clement Vexegon</h1>
+    </a>
+
+    <div class="social-links text-center">
+      <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+      <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://instagram.com/vexegon" class="instagram" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
+      <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+    </div>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="{% url 'index' %}#hero" class="active"><i class="bi bi-house navicon"></i> Home</a></li>
+        <li><a href="{% url 'index' %}#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="{% url 'index' %}#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+        <li><a href="{% url 'portfolio_details' %}#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
+        <li><a href="{% url 'service_details' %}#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
+        <li class="dropdown"><a href="#"><i class="bi bi-menu-button navicon"></i> <span>More</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <ul>
+            <li><a href="#philosophy">The Holy Trinity</a></li>
+            <li><a href="#projects">Live Projects</a></li>
+          </ul>
+        </li>
+        <li><a href="{% url 'index' %}#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <main class="main">
+
+    <!-- ═══════════════════════════════════
+         HERO
+    ═══════════════════════════════════ -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="" data-aos="fade-in" class="">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <h2>Clement Vexegon</h2>
+        <p>I'm <span class="typed" data-typed-items="Full Stack Developer, Observer, Problem Solver, Anime Enthusiast, Freelancer">Full Stack Developer</span></p>
+      </div>
+
+    </section><!-- /Hero -->
+
+    <!-- ═══════════════════════════════════
+         ABOUT
+    ═══════════════════════════════════ -->
+    <section id="about" class="about section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p>
+          I am an 18-year-old Full Stack Developer in training, born and raised in Kayole, Nairobi, Kenya —
+          near Kayole Spine Road. I finished high school in November 2025 and immediately stepped into
+          software development. I have always believed two things that shaped everything I have done:
+          <em>"Fortune favours the brave"</em> — and <em>"What is not on paper is vapour."</em>
+          Those were not just words. They were tools I used in high school, and they are tools I carry now.
+        </p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-4">
+            <img src="assets/img/my-profile-img.jpg" class="img-fluid" alt="Clement Vexegon">
+          </div>
+          <div class="col-lg-8 content">
+            <h2>Full Stack Developer &amp; Observer.</h2>
+            <p class="fst-italic py-3">
+              Currently enrolled in Full Stack Software Development at eMobilis, Westlands, Nairobi
+              (January 5, 2026 – mid-May 2026). 4.5 months deep into systems that will outlast
+              the ones who built them. The Observer does not spectate — the Observer builds.
+            </p>
+            <div class="row">
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>9 January 2008</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>18</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+254 758 307 360</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Kayole, Nairobi, Kenya</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Course:</strong> <span>Full Stack Software Development</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Institution:</strong> <span>eMobilis, Westlands</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>clementvexegon@gmail.com</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="py-3">
+              I am a lover of Anime and Marvel — not just as entertainment, but as philosophy.
+              I carry the Holy Trinity of Itachi Uchiha, Madara Uchiha, and Alphonse Elric like an arsenal.
+              In high school I was a Dorm Captain, Debate Chairman, Press Club Chairman, and the student who
+              wrote chalk-graffiti quotes on school walls, authored journals read on parade, and ran the
+              debate floor. I didn't just do those things — I believed in them. And belief, backed by bravery,
+              has a way of delivering.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /About -->
+
+    <!-- ═══════════════════════════════════
+         STATS
+    ═══════════════════════════════════ -->
+    <section id="stats" class="stats section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-emoji-smile"></i>
+              <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Happy Clients</strong> <span>and growing</span></p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-journal-richtext"></i>
+              <span data-purecounter-start="0" data-purecounter-end="20" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Projects Built</strong> <span>so far</span></p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-headset"></i>
+              <span data-purecounter-start="0" data-purecounter-end="500" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Hours of Code</strong> <span>and still counting</span></p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-lightning-charge"></i>
+              <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Holy Trinity</strong> <span>quotes in the arsenal</span></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Stats -->
+
+    <!-- ═══════════════════════════════════
+         SKILLS
+    ═══════════════════════════════════ -->
+    <section id="skills" class="skills section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Skills</h2>
+        <p>The stack being built — one commit at a time at eMobilis, Westlands.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row skills-content skills-animation">
+
+          <div class="col-lg-6">
+            <div class="progress">
+              <span class="skill"><span>HTML5</span> <i class="val">95%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>CSS3 / Bootstrap</span> <i class="val">88%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>JavaScript</span> <i class="val">72%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="progress">
+              <span class="skill"><span>Python / Django</span> <i class="val">75%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>Databases (SQL)</span> <i class="val">65%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>Git / GitHub</span> <i class="val">70%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Skills -->
+
+    <!-- ═══════════════════════════════════
+         RESUME
+    ═══════════════════════════════════ -->
+    <section id="resume" class="resume section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Resume</h2>
+        <p>
+          A journey shaped by discipline, words on paper, basketball courts, chalk-written quotes on school
+          walls, and an unshakeable belief: fortune favours the brave.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="row">
+
+          <!-- LEFT: Summary + Education -->
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+
+            <h3 class="resume-title">Summary</h3>
+            <div class="resume-item pb-0">
+              <h4>Clement Vexegon</h4>
+              <p><em>
+                18-year-old Full Stack Developer in training. Disciplined writer, former dorm captain,
+                debate chairman, and press club chairman. A student who put words on walls and built
+                systems from Kayole.
+              </em></p>
+              <ul>
+                <li>Kayole, Nairobi, Kenya (Near Kayole Spine Road)</li>
+                <li>+254 758 307 360</li>
+                <li>clementvexegon@gmail.com</li>
+              </ul>
+            </div>
+
+            <h3 class="resume-title">Education</h3>
+
+            <div class="resume-item">
+              <h4>Full Stack Software Development</h4>
+              <h5>January 2026 – May 2026</h5>
+              <p><em>eMobilis Mobile Technology Institute, Westlands, Nairobi</em></p>
+              <p>
+                Intensive hands-on training in HTML5, CSS3, JavaScript, Python, Django, databases,
+                and deployment. Building real-world web applications from scratch.
+              </p>
+            </div>
+
+            <div class="resume-item">
+              <h4>Kenya Certificate of Secondary Education (KCSE)</h4>
+              <h5>March 5, 2022 – November 2025</h5>
+              <p><em>St. Bonaventure Kaheti Boys High School</em></p>
+              <p>
+                Completed KCSE 2025. Held leadership roles as Dorm Captain, Debate Club Chairman,
+                and Press Club Chairman. Wrote school journals and reports read on the morning parade.
+                Famous among peers for chalk-graffiti quotes on school walls — words, not faces —
+                and for carrying philosophical quotes like an arsenal into every conversation and debate.
+              </p>
+              <br>
+              <div>
+                <span class="badge-pill">🏛 Dorm Captain</span>
+                <span class="badge-pill">🎤 Debate Chairman</span>
+                <span class="badge-pill">📰 Press Club Chairman</span>
+                <span class="badge-pill">🖊 School Journalist</span>
+                <span class="badge-pill">🎨 Chalk Graffiti Artist (Words)</span>
+                <span class="badge-pill">📜 Quote Arsenal Carrier</span>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Kenya Certificate of Primary Education (KCPE)</h4>
+              <h5>Completed 2021</h5>
+              <p><em>Presbyterian Emmanuel Academy, Kayole, Nairobi</em></p>
+              <p>
+                Active student life: played Basketball for <strong>F.E.B.A</strong> and was a proud Scout —
+                where teamwork, discipline, and service first took root.
+              </p>
+              <br>
+              <div>
+                <span class="badge-pill">🏀 Basketball — F.E.B.A</span>
+                <span class="badge-pill">⚜ Scouts Member</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: Experience + Creed -->
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+
+            <h3 class="resume-title">The Observer's Creed</h3>
+            <div class="resume-item">
+              <h4>On Leadership &amp; Words</h4>
+              <p>
+                I didn't just hold titles in high school — I held stages. Dorm Captain. Debate Chairman.
+                Press Club Chairman. I wrote the school journals. I wrote the reports that echoed across
+                the morning parade. And I was the student who walked school corridors with chalk in hand —
+                writing words on walls. Not faces. Not drawings. <em>Words.</em> Quotes. Truths that made
+                people stop and think.
+              </p>
+              <p>Two philosophies drove every decision I made in those years:</p>
+              <div class="quote-block">
+                Fortune favours the brave.
+                <span>— The creed that got Clement everything he wanted in high school</span>
+              </div>
+              <div class="quote-block">
+                What is not on paper is vapour.
+                <span>— Why Clement wrote every journal, every report, every plan — because paper outlasts memory</span>
+              </div>
+              <p style="margin-top:14px;">
+                These weren't motivational poster lines. They were a system. A method. And they worked.
+              </p>
+            </div>
+
+            <h3 class="resume-title" style="margin-top:30px;">What I'm Building Now</h3>
+            <div class="resume-item">
+              <h4>Full Stack Developer — In Training</h4>
+              <h5>January 2026 – Present</h5>
+              <p><em>eMobilis Mobile Technology Institute, Westlands, Nairobi</em></p>
+              <ul>
+                <li>Building responsive web applications using Django, Bootstrap, and JavaScript</li>
+                <li>Developing portfolio sites, animated frontends, and backend APIs</li>
+                <li>Working with databases, authentication, forms, and deployment pipelines</li>
+                <li>Live projects already deployed and accessible on the web via GitHub Pages</li>
+              </ul>
+            </div>
+
+            <div class="resume-item">
+              <h4>Freelance Web Developer</h4>
+              <h5>2026 – Present</h5>
+              <p><em>Independent / Remote</em></p>
+              <ul>
+                <li>Designing and developing client portfolio and business websites</li>
+                <li>Building interactive animated web experiences (see Live Projects below)</li>
+                <li>Available for projects — responsive, clean, and delivered on time</li>
+              </ul>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Resume -->
+
+    <!-- ═══════════════════════════════════
+         LIVE PROJECTS
+    ═══════════════════════════════════ -->
+    <section id="projects" class="services section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Live Projects</h2>
+        <p>Deployed, live, and accessible. Built from Kayole — hosted on the internet.</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="project-card">
+              <a href="https://clementvexegon-7.github.io/my-anime-site/" target="_blank" class="project-title">
+                👁 The Vexegon Multiverse
+              </a>
+              <p style="color:#aaa; margin: 12px 0; font-size:0.92em; line-height:1.65;">
+                A full multi-page interactive site with portals into Marvel, Anime (Naruto, FMA Brotherhood),
+                and the philosophical universe of Itachi, Madara, and Alphonse Elric. Features a cyberpunk
+                dark aesthetic, the Observer identity system, and an animated homepage built entirely from scratch.
+              </p>
+              <div>
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">GitHub Pages</span>
+                <span class="tag">Multi-page</span>
+                <span class="tag">Anime &amp; Marvel</span>
+              </div>
+              <a href="https://clementvexegon-7.github.io/my-anime-site/" target="_blank" class="live-link">
+                → View Live Site ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card">
+              <a href="https://clementvexegon-7.github.io/valentine-2026/" target="_blank" class="project-title">
+                ❤️ Valentine 2026
+              </a>
+              <p style="color:#aaa; margin: 12px 0; font-size:0.92em; line-height:1.65;">
+                An interactive Valentine's Day experience dedicated to friends, parents, and family —
+                built with intentionality. Weaves in Alphonse Elric's Equivalent Exchange:
+                you cannot give love without having first received something of equal value.
+                Made with heart in Kayole, Nairobi.
+              </p>
+              <div>
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">GitHub Pages</span>
+                <span class="tag">Interactive</span>
+                <span class="tag">Personal</span>
+              </div>
+              <a href="https://clementvexegon-7.github.io/valentine-2026/" target="_blank" class="live-link">
+                → View Live Site ↗
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Live Projects -->
+
+    <!-- ═══════════════════════════════════
+         PORTFOLIO
+    ═══════════════════════════════════ -->
+    <section id="portfolio" class="portfolio section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Portfolio</h2>
+        <p>A curated selection of work — front-end design, Django apps, and interactive experiences.</p>
+      </div>
+
+      <div class="container">
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+            <li data-filter="*" class="filter-active">All</li>
+            <li data-filter=".filter-app">App</li>
+            <li data-filter=".filter-product">Product</li>
+            <li data-filter=".filter-branding">Branding</li>
+            <li data-filter=".filter-books">Books</li>
+          </ul>
+
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/app-1.jpg' %}" class="img-fluid" alt="Vexegon Multiverse">
+                <div class="portfolio-info">
+                  <h4>Vexegon Multiverse</h4>
+                  <p>Anime & Marvel multi-portal site</p>
+                  <a href="{% static 'assets/img/portfolio/app-1.jpg' %}" title="Vexegon Multiverse" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/product-1.jpg' %}" class="img-fluid" alt="Valentine 2026">
+                <div class="portfolio-info">
+                  <h4>Valentine 2026</h4>
+                  <p>Interactive Valentine's experience</p>
+                  <a href="{% static 'assets/img/portfolio/product-1.jpg' %}" title="Valentine 2026" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/branding-1.jpg' %}" class="img-fluid" alt="Django Portfolio">
+                <div class="portfolio-info">
+                  <h4>Django Portfolio</h4>
+                  <p>This site — built with Django & Bootstrap</p>
+                  <a href="{% static 'assets/img/portfolio/branding-1.jpg' %}" title="Django Portfolio" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/books-1.jpg' %}" class="img-fluid" alt="School Press Archive">
+                <div class="portfolio-info">
+                  <h4>School Press Archive</h4>
+                  <p>Journals & reports — St. Bonaventure Kaheti</p>
+                  <a href="{% static 'assets/img/portfolio/books-1.jpg' %}" title="School Press Archive" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/app-2.jpg' %}" class="img-fluid" alt="App 2">
+                <div class="portfolio-info">
+                  <h4>App 2</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/app-2.jpg' %}" title="App 2" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/product-2.jpg' %}" class="img-fluid" alt="Product 2">
+                <div class="portfolio-info">
+                  <h4>Product 2</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/product-2.jpg' %}" title="Product 2" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/branding-2.jpg' %}" class="img-fluid" alt="Branding 2">
+                <div class="portfolio-info">
+                  <h4>Branding 2</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/branding-2.jpg' %}" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/books-2.jpg' %}" class="img-fluid" alt="Books 2">
+                <div class="portfolio-info">
+                  <h4>Books 2</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/books-2.jpg' %}" title="Books 2" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/app-3.jpg' %}" class="img-fluid" alt="App 3">
+                <div class="portfolio-info">
+                  <h4>App 3</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/app-3.jpg' %}" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/product-3.jpg' %}" class="img-fluid" alt="Product 3">
+                <div class="portfolio-info">
+                  <h4>Product 3</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/product-3.jpg' %}" title="Product 3" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/branding-3.jpg' %}" class="img-fluid" alt="Branding 3">
+                <div class="portfolio-info">
+                  <h4>Branding 3</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/branding-3.jpg' %}" title="Branding 3" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+              <div class="portfolio-content h-100">
+                <img src="{% static 'assets/img/portfolio/books-3.jpg' %}" class="img-fluid" alt="Books 3">
+                <div class="portfolio-info">
+                  <h4>Books 3</h4>
+                  <p>Coming soon</p>
+                  <a href="{% static 'assets/img/portfolio/books-3.jpg' %}" title="Books 3" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="{% url 'portfolio_details' %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Portfolio -->
+
+    <!-- ═══════════════════════════════════
+         SERVICES
+    ═══════════════════════════════════ -->
+    <section id="services" class="services section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Services</h2>
+        <p>What I bring to the table — clean code, thoughtful design, and a developer who documents everything.</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon flex-shrink-0"><i class="bi bi-code-slash"></i></div>
+            <div>
+              <h4 class="title"><a href="{% url 'service_details' %}" class="stretched-link">Web Development</a></h4>
+              <p class="description">Responsive, modern websites built with HTML, CSS, JavaScript, and Django — from landing pages to full web applications.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon flex-shrink-0"><i class="bi bi-layout-text-window"></i></div>
+            <div>
+              <h4 class="title"><a href="{% url 'service_details' %}" class="stretched-link">UI / UX Design</a></h4>
+              <p class="description">Interfaces that look great and feel right — clean layouts, clear hierarchy, and thoughtful user flow.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon flex-shrink-0"><i class="bi bi-server"></i></div>
+            <div>
+              <h4 class="title"><a href="{% url 'service_details' %}" class="stretched-link">Backend Systems</a></h4>
+              <p class="description">Django-powered backends with clean database architecture, forms, authentication, and REST-ready APIs.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
+            <div class="icon flex-shrink-0"><i class="bi bi-github"></i></div>
+            <div>
+              <h4 class="title"><a href="{% url 'service_details' %}" class="stretched-link">GitHub Pages Deployment</a></h4>
+              <p class="description">Static sites and interactive web experiences deployed live — fast, free, and accessible from anywhere in the world.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
+            <div class="icon flex-shrink-0"><i class="bi bi-pen"></i></div>
+            <div>
+              <h4 class="title"><a href="{% url 'service_details' %}" class="stretched-link">Technical Writing</a></h4>
+              <p class="description">Clear docs, reports, and content — because what is not on paper is vapour. Writing for audiences is something I've been doing since high school.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
+            <div class="icon flex-shrink-0"><i class="bi bi-person-check"></i></div>
+            <div>
+              <h4 class="title"><a href="{% url 'service_details' %}" class="stretched-link">Freelance Consulting</a></h4>
+              <p class="description">Available for freelance engagements. I bring discipline, leadership experience, and a developer's mindset to every project I take on.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Services -->
+
+    <!-- ═══════════════════════════════════
+         THE HOLY TRINITY  (Testimonials slot)
+    ═══════════════════════════════════ -->
+    <section id="philosophy" class="testimonials section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>The Holy Trinity</h2>
+        <p>Three quotes carried like an arsenal. They are not decoration — they are the operating system.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": { "delay": 6000 },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": { "slidesPerView": 1, "spaceBetween": 40 },
+                "1200": { "slidesPerView": 3, "spaceBetween": 1 }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>
+                    Each of us lives dependent and bound by our individual knowledge and our awareness.
+                    All of that is what we call reality. However, both knowledge and awareness are equivocal.
+                    One's reality might be another's illusion. We all live inside our own fantasies.
+                  </span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'assets/img/testimonials/testimonials-1.jpg' %}" class="testimonial-img" alt="">
+                <h3>Itachi Uchiha</h3>
+                <h4>Naruto Shippuden</h4>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>
+                    Wake up to reality! Nothing ever goes as planned in this accursed world.
+                    The longer you live, the more you realize that in this reality only pain,
+                    suffering, and futility exist.
+                  </span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'assets/img/testimonials/testimonials-2.jpg' %}" class="testimonial-img" alt="">
+                <h3>Madara Uchiha</h3>
+                <h4>Naruto Shippuden</h4>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>
+                    Humankind cannot gain anything without first giving something in return.
+                    To obtain, something of equal value must be lost.
+                    That is alchemy's first law of Equivalent Exchange.
+                  </span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'assets/img/testimonials/testimonials-3.jpg' %}" class="testimonial-img" alt="">
+                <h3>Alphonse Elric</h3>
+                <h4>Fullmetal Alchemist: Brotherhood</h4>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>
+                    Fortune favours the brave. A creed that earned Clement everything he set out
+                    to achieve in high school — and the foundation for everything being built now.
+                  </span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'assets/img/testimonials/testimonials-4.jpg' %}" class="testimonial-img" alt="">
+                <h3>Clement Vexegon</h3>
+                <h4>Personal Creed — Kayole, Nairobi</h4>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>
+                    What is not on paper is vapour. Write the plan. Write the report. Write the journal.
+                    The things you document are the things that survive — and the things that actually get done.
+                  </span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="{% static 'assets/img/testimonials/testimonials-5.jpg' %}" class="testimonial-img" alt="">
+                <h3>Clement Vexegon</h3>
+                <h4>Press Club Chairman — St. Bonaventure Kaheti Boys</h4>
+              </div>
+            </div>
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Holy Trinity -->
+
+    <!-- ═══════════════════════════════════
+         CONTACT
+    ═══════════════════════════════════ -->
+    <section id="contact" class="contact section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>Have a project in mind? Let's talk. Fortune favours the brave — reach out.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-5">
+            <div class="info-wrap">
+
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+                <i class="bi bi-geo-alt flex-shrink-0"></i>
+                <div>
+                  <h3>Location</h3>
+                  <p>Kayole, Nairobi, Kenya<br>(Near Kayole Spine Road)</p>
+                </div>
+              </div>
+
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                <i class="bi bi-telephone flex-shrink-0"></i>
+                <div>
+                  <h3>Call / WhatsApp</h3>
+                  <p>+254 758 307 360</p>
+                </div>
+              </div>
+
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+                <i class="bi bi-envelope flex-shrink-0"></i>
+                <div>
+                  <h3>Email</h3>
+                  <p><a href="mailto:clementvexegon@gmail.com">clementvexegon@gmail.com</a></p>
+                </div>
+              </div>
+
+              <iframe
+                src="https://www.google.com/maps?q=Kayole+Nairobi+Kenya&output=embed"
+                style="border:0; width:100%; height:270px;"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <form action="{% url 'contact' %}" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              {% csrf_token %}
+              <div class="row gy-4">
+
+                <div class="col-md-6">
+                  <label for="name-field" class="pb-2">Your Name</label>
+                  <input type="text" name="name" id="name-field" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email-field" class="pb-2">Your Email</label>
+                  <input type="email" class="form-control" name="email" id="email-field" required>
+                </div>
+
+                <div class="col-md-12">
+                  <label for="subject-field" class="pb-2">Subject</label>
+                  <input type="text" class="form-control" name="subject" id="subject-field" required>
+                </div>
+
+                <div class="col-md-12">
+                  <label for="message-field" class="pb-2">Message</label>
+                  <textarea class="form-control" name="message" rows="10" id="message-field" required></textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <button type="submit">Send Message</button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Contact -->
+
+  </main>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer id="footer" class="footer position-relative light-background">
+
+    <div class="container">
+      <div class="copyright text-center">
+        <p>
+          © <span>Copyright</span>
+          <strong class="px-1 sitename">Clement Vexegon</strong>
+          <span>— All Rights Reserved</span>
+        </p>
+      </div>
+      <div class="credits text-center" style="margin-top:8px; font-size:0.87em; color:#888; line-height:1.9;">
+        Designed &amp; Developed by
+        <strong style="color:#00d4ff;">Clement Vexegon</strong>
+        &nbsp;·&nbsp; Full Stack Developer &nbsp;·&nbsp; Kayole, Nairobi, Kenya<br>
+        <span style="font-size:0.82em; opacity:0.75;">
+          Built with Django &amp; Bootstrap
+          &nbsp;|&nbsp;
+          <a href="https://instagram.com/vexegon" target="_blank" style="color:#00d4ff;">@vexegon</a>
+          &nbsp;|&nbsp;
+          <a href="https://clementvexegon-7.github.io/my-anime-site/" target="_blank" style="color:#00d4ff;">The Vexegon Multiverse ↗</a>
+          &nbsp;|&nbsp;
+          <a href="{% static 'assets/links/devtools.html' %}" style="color:#00d4ff;">DevTools</a>
+        </span>
+        <br>
+        <span style="font-size:0.78em; opacity:0.5; letter-spacing:0.06em;">
+          "Fortune favours the brave." &nbsp;·&nbsp; "What is not on paper is vapour."
+        </span>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/typed.js/typed.umd.js' %}"></script>
+  <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'assets/vendor/waypoints/noframework.waypoints.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

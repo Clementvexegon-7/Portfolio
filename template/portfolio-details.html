@@ -1,0 +1,171 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Portfolio Details | Clement Vexegon</title>
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="{% static 'assets/vendor/fonts/roboto.css' %}" rel="preconnect">
+  <link href="{% static 'assets/vendor/fonts/gstatic.css' %}" rel="preconnect" crossorigin>
+  <link href="{% static 'assets/vendor/fonts/raleway.css' %}" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="portfolio-details-page">
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header dark-background d-flex flex-column">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <div class="profile-img">
+      <img src="{% static 'assets/img/my-profile-img.jpg' %}" class="img-fluid rounded-circle" alt="">
+    </div>
+
+    <a href="{% url 'index' %}" class="logo d-flex align-items-center justify-content-center">
+      <h1 class="sitename">Clement Vexegon</h1>
+    </a>
+
+    <div class="social-links text-center">
+      <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+      <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://instagram.com/vexegon" target="_blank" class="instagram">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+    </div>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="{% url 'index' %}#hero"><i class="bi bi-house navicon"></i> Home</a></li>
+        <li><a href="{% url 'index' %}#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="{% url 'index' %}#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+        <li><a href="{% url 'index' %}#portfolio" class="active"><i class="bi bi-images navicon"></i> Portfolio</a></li>
+        <li><a href="{% url 'index' %}#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======= Main ======= -->
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1>Portfolio Details</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Portfolio Details</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Portfolio Details -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="portfolio-details-slider swiper init-swiper">
+
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 600,
+                  "autoplay": { "delay": 5000 },
+                  "slidesPerView": "auto",
+                  "pagination": {
+                    "el": ".swiper-pagination",
+                    "type": "bullets",
+                    "clickable": true
+                  }
+                }
+              </script>
+
+              <div class="swiper-wrapper align-items-center">
+                <div class="swiper-slide">
+                  <img src="{% static 'assets/img/portfolio/app-1.jpg' %}" alt="">
+                </div>
+                <div class="swiper-slide">
+                  <img src="{% static 'assets/img/portfolio/product-1.jpg' %}" alt="">
+                </div>
+                <div class="swiper-slide">
+                  <img src="{% static 'assets/img/portfolio/branding-1.jpg' %}" alt="">
+                </div>
+                <div class="swiper-slide">
+                  <img src="{% static 'assets/img/portfolio/books-1.jpg' %}" alt="">
+                </div>
+              </div>
+
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="portfolio-info">
+              <h3>Project Information</h3>
+              <ul>
+                <li><strong>Category</strong>: Web Development</li>
+                <li><strong>Client</strong>: Personal Project</li>
+                <li><strong>Project Date</strong>: 2025</li>
+                <li><strong>Project URL</strong>:
+                  <a href="#" target="_blank">Coming Soon</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="portfolio-description">
+              <h2>Modern Portfolio Website</h2>
+              <p>
+                This project showcases a clean, responsive portfolio built with
+                Django, Bootstrap, and modern UI principles.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer light-background">
+    <div class="container text-center">
+      <p>© <strong>Clement Vexegon</strong>. All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- Vendor JS -->
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>
